@@ -1,4 +1,4 @@
-from typing import Literal
+from typing import Any,Literal
 
 from pydantic import BaseModel, Field
 
@@ -22,3 +22,11 @@ class ToolExecution(BaseModel):
 class ChatResponse(BaseModel):
     answer: str
     tool_executions: list[ToolExecution] = Field(default_factory=list)
+
+
+class ChatResApiRequest(BaseModel):
+    model: str | None = None
+    stream: bool = True
+    input: str | list[Any]
+    temperature: float | None = 0.1
+    max_output_tokens: int | None = 1400
